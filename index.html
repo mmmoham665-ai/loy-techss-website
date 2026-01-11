@@ -217,6 +217,23 @@
             .btn-quote { display: block; width: 100%; margin-top: 10px; text-align: center; }
             .hero-title { font-size: 2.5rem; }
         }
+        /* 1. حل مشكلة اختفاء الجزء العلوي */
+    body {
+        padding-top: 80px; 
+    }
+
+    /* 2. تظبيط الهيرو للموبايل */
+    @media (max-width: 991px) {
+        .hero-section {
+            height: auto !important;
+            min-height: 100vh;
+            padding-top: 50px;
+            padding-bottom: 50px;
+        }
+        .hero-title {
+            font-size: 2.5rem;
+        }
+    }
     </style>
 </head>
 <body>
@@ -945,4 +962,5 @@
         function scrollToTop() {
             window.scrollTo({top: 0, behavior: 'smooth'});
         }
+
     </script>
