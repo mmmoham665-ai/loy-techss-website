@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loy Tech | Engineering Services</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-navy: #0e2a47;   /* كحلي غامق - لون الثقة */
+            --accent-blue: #007bff;    /* أزرق ساطع - للتركيز */
+            --bg-light: #f8f9fa;       /* خلفية فاتحة */
+            --text-dark: #333333;      /* النصوص */
+            --text-gray: #6c757d;      /* النصوص الفرعية */
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: #fff;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, .navbar-brand, .btn, .nav-link {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* --- Navbar Styles --- */
+        .navbar {
+            background-color: #fff;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            padding: 15px 0;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand img {
+            max-height: 50px;
+        }
+
+        /* تنسيق الروابط لتكون في المنتصف وبشكل أنيق */
+        .nav-link {
+            color: var(--primary-navy) !important;
+            font-weight: 500;
+            font-size: 15px;
+            margin: 0 15px; /* مسافة بين الروابط */
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        /* التأثير عند مرور الماوس (خط أزرق يظهر من المنتصف) */
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 50%;
+            background-color: var(--accent-blue);
+            transition: all 0.3s ease-in-out;
+            transform: translateX(-50%);
+        }
+
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--accent-blue) !important;
+        }
+
+        /* زر الـ Quote */
+        .btn-quote {
+            background-color: var(--primary-navy);
+            color: #fff;
+            padding: 10px 25px;
+            border-radius: 4px;
+            font-weight: 600;
+            transition: 0.3s;
+            border: 1px solid var(--primary-navy);
+        }
+
+        .btn-quote:hover {
+            background-color: transparent;
+            color: var(--primary-navy);
+            border-color: var(--primary-navy);
+        }
+
+        /* --- Hero Section --- */
+        .hero-section {
+            position: relative;
+            height: 90vh;
+            /* تأكد من وجود صورة البرج باسم tower-bg.jpg */
+            background: url('imges/2-.jpg') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+        }
+
+        /* التدرج اللوني (Overlay) */
+        .hero-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(90deg, rgba(14, 42, 71, 0.95) 0%, rgba(14, 42, 71, 0.75) 50%, rgba(14, 42, 71, 0.3) 100%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            color: #fff;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+            font-weight: 300;
+            opacity: 0.9;
+            margin-bottom: 30px;
+            max-width: 600px;
+            border-left: 4px solid var(--accent-blue);
+            padding-left: 15px;
+        }
+
+        .btn-hero {
+            background-color: #fff;
+            color: var(--primary-navy);
+            padding: 12px 35px;
+            font-weight: 600;
+            border-radius: 4px;
+            transition: 0.3s;
+            border: 2px solid #fff;
+        }
+
+        .btn-hero:hover {
+            background-color: transparent;
+            color: #fff;
+        }
+
+        /* --- Floating Stats Cards --- */
+        .stats-container {
+            position: relative;
+            z-index: 3;
+            margin-top: -80px; /* تداخل مع الهيرو */
+            padding-bottom: 50px;
+        }
+
+        .stat-card {
+            background: #fff;
+            padding: 30px 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            text-align: center;
+            border-radius: 8px;
+            border-bottom: 4px solid transparent;
+            transition: 0.3s;
+            height: 100%;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-bottom: 4px solid var(--accent-blue);
+        }
+
+        .stat-icon {
+            font-size: 2.5rem;
+            color: var(--primary-navy);
+            margin-bottom: 15px;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-navy);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: var(--text-gray);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        /* --- Section Common Styles --- */
+        .section-padding { padding: 80px 0; }
+        
+        .section-title {
+            color: var(--primary-navy);
+            font-weight: 700;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 3px;
+            background-color: var(--accent-blue);
+            margin-top: 10px;
+        }
+
+        /* تعديلات للموبايل */
+        @media (max-width: 991px) {
+            .navbar-nav { margin: 20px 0; text-align: center; }
+            .btn-quote { display: block; width: 100%; margin-top: 10px; text-align: center; }
+            .hero-title { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <img src="imges/WhatsApp Image 2026-01-09 at 6.56.07 PM.jpeg" alt="Loy Tech Logo">
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+                   <li class="nav-item"><a class="nav-link" href="projects..html">Projects</a></li>
+
+                <a href="#contact" class="btn btn-quote d-none d-lg-block">Get a Quote</a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+            <div class="row">
+                <div class="col-lg-7">
+                    <span class="text-uppercase fw-bold mb-2 d-block text-white" style="letter-spacing: 2px; font-size: 0.9rem;">
+                        Engineering Excellence Since Day One
+                    </span>
+                    <h1 class="hero-title">
+                        ENGINEERING THE <br>
+                        INFRASTRUCTURE OF <br>
+                        <span style="color: var(--accent-blue);">TOMORROW</span>
+                    </h1>
+                    <p class="hero-subtitle">
+                        Your trusted partner for Telecommunications, Civil, and Mechanical Engineering solutions. We build with precision and manage with expertise.
+                    </p>
+                    <div class="d-flex gap-3">
+                        <a href="#services" class="btn btn-hero">Our Services</a>
+                        <a href="#contact" class="btn btn-outline-light px-4 py-2 fw-bold" style="border-radius: 4px;">Contact Us</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-container">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fa-solid fa-tower-cell"></i>
+                        </div>
+                        <div class="stat-number">32+</div>
+                        <div class="stat-label">Projects Completed</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fa-solid fa-calendar-check"></i>
+                        </div>
+                        <div class="stat-number">3+</div>
+                        <div class="stat-label">Years of Experience</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fa-solid fa-headset"></i>
+                        </div>
+                        <div class="stat-number">24/7</div>
+                        <div class="stat-label">Technical Support</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+<section class="py-5 bg-white border-bottom">
+        <div class="container-fluid overflow-hidden p-0">
+            <div class="slider-area">
+                <div class="slide-track">
+                    
+                    <div class="slide">
+                        <img src="imges/WhatsApp Image 2026-01-09 at 8.19.26 PM.jpeg" alt="Tower">
+                    </div>
+                    
+                    <div class="slide">
+                        <img src="imges/WhatsApp Image 2026-01-09 at 8.19.27 PM.jpeg" alt="Tech">
+                    </div>
+
+                    <div class="slide">
+                        <img src="imges/pexels-andres-ayala-241205683-12287796.jpg" alt="Sunset">
+                    </div>
+
+                    <div class="slide">
+                        <img src="imges/WhatsApp Image 2026-01-09 at 8.24.32 PM.jpeg" alt="Abstract">
+                    </div>
+
+                    <div class="slide">
+                        <img src="imges/WhatsApp Image 2026-01-11 at 11.24.30 PM.jpeg" alt="Technicians">
+                    </div>
+
+                    <div class="slide">
+                        <img src="imges/WhatsApp Image 2026-01-11 at 11.29.20 PM.jpeg" alt="Equipment">
+                    </div>
+
+                    <div class="slide"><img src="imges/2-.jpg" alt="Tower"></div>
+                    <div class="slide"><img src="imges/WhatsApp Image 2026-01-09 at 6.23.54 PM (1).jpeg" alt="Tech"></div>
+                    <div class="slide"><img src="imges/WhatsApp Image 2026-01-09 at 8.19.27 PM.jpeg" alt="Sunset"></div>
+                    <div class="slide"><img src="imges/WhatsApp Image 2026-01-11 at 11.29.41 PM.jpeg" alt="Abstract"></div>
+                    <div class="slide"><img src="imges/WhatsApp Image 2026-01-09 at 6.56.07 PM.jpeg" alt="Techs"></div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="section-padding" style="background-color: #fcfcfc;">
+        <div class="container">
+            <div class="row align-items-center">
+                
+                <div class="col-lg-6 mb-5 mb-lg-0">
+                    <div class="pe-lg-5">
+                        <h6 class="text-uppercase fw-bold mb-3" style="color: var(--accent-blue); letter-spacing: 3px; font-size: 0.85rem;">
+                            — Who We Are
+                        </h6>
+                        <h2 class="mb-4 fw-bold" style="color: var(--primary-navy); font-size: 2.5rem; line-height: 1.3;">
+                            About Loy Tech <br> Engineering Services
+                        </h2>
+                        
+                        <p class="text-secondary mb-4" style="font-size: 1.05rem; line-height: 1.8; text-align: justify;">
+                            Loy Tech Engineering Services is a premier Engineering, Infrastructure, and Service Management provider. We draw upon the expertise of qualified professionals to deliver solutions in <strong>Civil, Mechanical, ICT, and Telecommunications Engineering</strong>.
+                        </p>
+
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <div class="d-flex align-items-center p-3 bg-white shadow-sm rounded border-start border-4 border-primary">
+                                    <i class="fa-solid fa-users-gear fa-2x text-primary me-3"></i>
+                                    <div>
+                                        <h6 class="mb-0 fw-bold text-dark">Qualified Team</h6>
+                                        <small class="text-muted">In-house & Out-house Experts</small> </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="d-flex align-items-center p-3 bg-white shadow-sm rounded border-start border-4 border-primary">
+                                    <i class="fa-solid fa-handshake fa-2x text-primary me-3"></i>
+                                    <div>
+                                        <h6 class="mb-0 fw-bold text-dark">Trusted Partner</h6>
+                                        <small class="text-muted">Gov & Private Sectors</small> </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <blockquote class="bg-white p-4 border-left-quote rounded shadow-sm fst-italic text-secondary">
+                            "To become a leading company in technological advances by combining world-class technology and human resources."
+                        </blockquote>
+
+                        <a href="#contact" class="btn btn-quote mt-3 px-4 py-3 shadow-sm">
+                            Learn More About Us <i class="fa-solid fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="position-relative">
+                        <div style="position: absolute; top: -20px; right: -20px; width: 100%; height: 100%; border: 2px solid var(--accent-blue); border-radius: 10px; z-index: 0;"></div>
+                        
+                        <img src="imges/Screenshot 2026-01-11 234522.png" alt="Loy Tech Technicians" class="img-fluid rounded shadow-lg position-relative" style="z-index: 1; width: 100%; object-fit: cover;">
+                        
+                        <div class="bg-primary text-white p-3 rounded position-absolute shadow-lg text-center" style="bottom: 30px; left: -20px; z-index: 2; width: 160px;">
+                            <h3 class="fw-bold mb-0">100%</h3>
+                            <small class="text-white-50 text-uppercase">Project Quality</small>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <style>
+        /* ستايل شريط الصور */
+        .slider-area {
+            height: 180px;
+            margin: auto;
+            position: relative;
+            width: 100%;
+            display: grid;
+            place-items: center;
+        }
+
+        .slide-track {
+            display: flex;
+            width: calc(300px * 12);
+            animation: scroll 30s linear infinite;
+        }
+
+        .slide-track:hover { animation-play-state: paused; }
+
+        .slide {
+            height: 160px;
+            width: 280px;
+            display: flex;
+            align-items: center;
+            padding: 10px;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            transition: 0.3s;
+            filter: grayscale(100%); /* جعل الصور أبيض وأسود لعدم التشتيت */
+            opacity: 0.7;
+        }
+
+        .slide img:hover {
+            filter: grayscale(0%); /* تلوين عند الماوس */
+            opacity: 1;
+            transform: scale(1.03);
+        }
+
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(-300px * 6)); }
+        }
+
+        /* ستايل قسم الـ About */
+        .border-left-quote {
+            border-left: 5px solid var(--accent-blue);
+        }
+    </style>
+    <section id="services" class="section-padding bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h6 class="text-uppercase fw-bold text-primary mb-2">Our Capabilities</h6>
+                <h2 class="fw-bold mb-3 display-5" style="color: var(--primary-navy);">Our Services</h2>
+                <p class="text-secondary mx-auto" style="max-width: 700px;">
+                    Comprehensive engineering solutions across multiple disciplines, delivered by qualified professionals with proven expertise.
+                </p>
+            </div>
+
+            <div class="row g-4">
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-card h-100 bg-white p-4 rounded border shadow-sm transition-all">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="badge bg-light text-primary border rounded-pill px-3 py-2">Telecom</span>
+                            <i class="fa-solid fa-tower-cell text-muted"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3" style="color: var(--primary-navy);">Telecommunication Work</h4>
+                        <p class="text-secondary small mb-4">
+                            Expertise in tower construction, supplies, installation, and maintenance of telecommunication equipment (BTS, antennas).
+                        </p>
+                        <div class="d-flex flex-wrap gap-2 mb-4">
+                            <span class="service-tag">Tower Construction</span>
+                            <span class="service-tag">Network Optimization</span>
+                            <span class="service-tag">Power Backup</span>
+                        </div>
+                     <a href="telecom.html" class="btn btn-light w-100 fw-bold text-primary border hover-primary">
+    Learn More
+</a>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-card h-100 bg-white p-4 rounded border shadow-sm transition-all">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="badge bg-light text-primary border rounded-pill px-3 py-2">Mechanical</span>
+                            <i class="fa-solid fa-gears text-muted"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3" style="color: var(--primary-navy);">Power & Mechanical</h4>
+                        <p class="text-secondary small mb-4">
+                            Comprehensive power systems, HVAC solutions, generator maintenance, and solar system design and installation[cite: 16].
+                        </p>
+                        <div class="d-flex flex-wrap gap-2 mb-4">
+                            <span class="service-tag">HVAC Systems</span>
+                            <span class="service-tag">Generators</span>
+                            <span class="service-tag">Solar Energy</span>
+                        </div>
+                    <a href="mechanical.html" class="btn btn-light w-100 fw-bold text-primary border hover-primary">
+    Learn More
+</a>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-card h-100 bg-white p-4 rounded border shadow-sm transition-all">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="badge bg-light text-primary border rounded-pill px-3 py-2">Civil</span>
+                            <i class="fa-solid fa-hard-hat text-muted"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3" style="color: var(--primary-navy);">Civil Work</h4>
+                        <p class="text-secondary small mb-4">
+                            Complete civil engineering services including construction, infrastructure development, and site management[cite: 11].
+                        </p>
+                        <div class="d-flex flex-wrap gap-2 mb-4">
+                            <span class="service-tag">Infrastructure</span>
+                            <span class="service-tag">Construction</span>
+                            <span class="service-tag">Site Survey</span>
+                        </div>
+                      <a href="civil.html" class="btn btn-light w-100 fw-bold text-primary border hover-primary">
+    Learn More
+</a>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-card h-100 bg-white p-4 rounded border shadow-sm transition-all">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="badge bg-light text-primary border rounded-pill px-3 py-2">Logistics</span>
+                            <i class="fa-solid fa-truck-fast text-muted"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3" style="color: var(--primary-navy);">Warehouse & Logistics</h4>
+                        <p class="text-secondary small mb-4">
+                            Cargo handling, transportation, warehouse management, and clearing & forwarding services[cite: 20].
+                        </p>
+                        <div class="d-flex flex-wrap gap-2 mb-4">
+                            <span class="service-tag">Supply Chain</span>
+                            <span class="service-tag">Transportation</span>
+                            <span class="service-tag">Storage</span>
+                        </div>
+                 <a href="logistics.html" class="btn btn-light w-100 fw-bold text-primary border hover-primary">
+    Learn More
+</a>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-card h-100 bg-white p-4 rounded border shadow-sm transition-all">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="badge bg-light text-primary border rounded-pill px-3 py-2">Consulting</span>
+                            <i class="fa-solid fa-briefcase text-muted"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3" style="color: var(--primary-navy);">Consultancy Services</h4>
+                        <p class="text-secondary small mb-4">
+                            Expert advisory services and feasible consultations in Telecom, Electrical, Power, and Civil works[cite: 18].
+                        </p>
+                        <div class="d-flex flex-wrap gap-2 mb-4">
+                            <span class="service-tag">Project Mgmt</span>
+                            <span class="service-tag">Technical Advisory</span>
+                        </div>
+                       <a href="consultancy.html" class="btn btn-light w-100 fw-bold text-primary border hover-primary">
+    Learn More
+</a>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-card h-100 bg-white p-4 rounded border shadow-sm transition-all">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="badge bg-light text-primary border rounded-pill px-3 py-2">Environment</span>
+                            <i class="fa-solid fa-recycle text-muted"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3" style="color: var(--primary-navy);">Waste Management</h4>
+                        <p class="text-secondary small mb-4">
+                            Environmentally friendly disposal of used oils, scrap metallic filters, and hazardous materials[cite: 31].
+                        </p>
+                        <div class="d-flex flex-wrap gap-2 mb-4">
+                            <span class="service-tag">Disposal</span>
+                            <span class="service-tag">Eco-Friendly</span>
+                        </div>
+                     <a href="waste.html" class="btn btn-light w-100 fw-bold text-primary border hover-primary">
+    Learn More
+</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <style>
+        .service-card {
+            border-color: #e5e7eb; /* لون حدود فاتح جداً */
+            transition: all 0.3s ease-in-out;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px); /* حركة للأعلى */
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1) !important; /* ظل ناعم */
+            border-color: var(--accent-blue); /* الحدود تصبح زرقاء */
+        }
+
+        .service-card:hover h4 {
+            color: var(--accent-blue) !important; /* العنوان يصبح أزرق */
+        }
+
+        .service-tag {
+            background-color: #f3f4f6;
+            color: #4b5563;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            border: 1px solid transparent;
+        }
+        
+        /* تلوين الـ tags عند الهوفر */
+        .service-card:hover .service-tag {
+            background-color: #e0f2fe; /* أزرق فاتح جداً */
+            color: var(--accent-blue);
+            border-color: #bae6fd;
+        }
+
+        .hover-primary:hover {
+            background-color: var(--accent-blue) !important;
+            color: white !important;
+            border-color: var(--accent-blue) !important;
+        }
+    </style>
+    <section id="contact" class="section-padding bg-light position-relative">
+        <div style="position: absolute; top: 0; right: 0; width: 300px; height: 300px; background: linear-gradient(135deg, rgba(0,123,255,0.05) 0%, rgba(255,255,255,0) 100%); z-index: 0;"></div>
+
+        <div class="container position-relative" style="z-index: 1;">
+            <div class="text-center mb-5">
+                <h6 class="text-uppercase fw-bold text-primary mb-2">Get In Touch</h6>
+                <h2 class="fw-bold mb-3 display-5" style="color: var(--primary-navy);">Contact Loy Tech</h2>
+                <p class="text-secondary mx-auto" style="max-width: 600px;">
+                    Ready to start your next engineering project? Contact our expert team for consultation and professional services.
+                </p>
+            </div>
+
+            <div class="row g-5">
+                
+                <div class="col-lg-5">
+                    <div class="bg-white p-4 rounded shadow-sm border h-100">
+                        <h4 class="fw-bold mb-4" style="color: var(--primary-navy);">Company Information</h4>
+                        
+                        <div class="d-flex mb-4">
+                            <div class="flex-shrink-0 btn-square bg-light text-primary rounded-circle d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                                <i class="fa-solid fa-location-dot fa-lg"></i>
+                            </div>
+                            <div class="ms-3">
+                                <h6 class="fw-bold mb-1">Head Office</h6>
+                                <p class="text-secondary small mb-0">City Mall 3rd Floor, Office No. 321<br>Hi Malakal - Juba - South Sudan</p>
+                            </div>
+                        </div>
+
+                        <div class="d-flex mb-4">
+                            <div class="flex-shrink-0 btn-square bg-light text-primary rounded-circle d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                                <i class="fa-solid fa-phone fa-lg"></i>
+                            </div>
+                            <div class="ms-3">
+                                <h6 class="fw-bold mb-1">Phone Numbers</h6>
+                                <p class="text-secondary small mb-0">+211 912 233 349</p>
+                                <p class="text-secondary small mb-0">+211 924 292 900</p>
+                            </div>
+                        </div>
+
+                        <div class="d-flex mb-4">
+                            <div class="flex-shrink-0 btn-square bg-light text-primary rounded-circle d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                                <i class="fa-solid fa-envelope fa-lg"></i>
+                            </div>
+                            <div class="ms-3">
+                                <h6 class="fw-bold mb-1">Email Address</h6>
+                                <p class="text-secondary small mb-0">info@loytechss.com</p>
+                            </div>
+                        </div>
+
+                        <div class="d-flex mb-4">
+                            <div class="flex-shrink-0 btn-square bg-success bg-opacity-10 text-success rounded-circle d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                                <i class="fa-brands fa-whatsapp fa-xl"></i>
+                            </div>
+                            <div class="ms-3">
+                                <h6 class="fw-bold mb-1">WhatsApp</h6>
+                                <a href="https://wa.me/211912233349" class="text-success text-decoration-none fw-bold small">Chat with us directly</a>
+                            </div>
+                        </div>
+
+                        <div class="mt-5 pt-4 border-top">
+                            <h6 class="fw-bold mb-3">Business Hours</h6>
+                            <ul class="list-unstyled small text-secondary">
+                                <li class="d-flex justify-content-between mb-2"><span>Mon - Fri:</span> <span class="fw-bold text-dark">8:00 AM - 6:00 PM</span></li>
+                                <li class="d-flex justify-content-between mb-2"><span>Saturday:</span> <span class="fw-bold text-dark">9:00 AM - 4:00 PM</span></li>
+                                <li class="d-flex justify-content-between"><span>Sunday:</span> <span class="text-danger fw-bold">Emergency Only</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-7">
+                    <div class="contact-form-wrapper bg-white p-5 rounded shadow-lg border-top border-5 border-primary position-relative">
+                        
+                        <h3 class="fw-bold mb-4" style="color: var(--primary-navy);">Send Us a Message</h3>
+                        
+                        <form>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="text" class="form-control" id="firstName" placeholder="John">
+                                        <label for="firstName">First Name</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="text" class="form-control" id="lastName" placeholder="Doe">
+                                        <label for="lastName">Last Name</label>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="email" class="form-control" id="email" placeholder="name@example.com">
+                                        <label for="email">Email Address</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="tel" class="form-control" id="phone" placeholder="+211">
+                                        <label for="phone">Phone Number</label>
+                                    </div>
+                                </div>
+
+                                <div class="col-12">
+                                    <div class="form-floating">
+                                        <select class="form-select" id="serviceSelect">
+                                            <option selected>Select Service Interest...</option>
+                                            <option value="1">Telecommunication Work</option>
+                                            <option value="2">Civil Engineering</option>
+                                            <option value="3">Power & Mechanical</option>
+                                            <option value="4">Logistics Services</option>
+                                            <option value="5">General Inquiry</option>
+                                        </select>
+                                        <label for="serviceSelect">Service Interest</label>
+                                    </div>
+                                </div>
+
+                                <div class="col-12">
+                                    <div class="form-floating">
+                                        <textarea class="form-control" placeholder="Leave a comment here" id="message" style="height: 150px"></textarea>
+                                        <label for="message">Your Message</label>
+                                    </div>
+                                </div>
+
+                                <div class="col-12 mt-4">
+                                    <button class="btn btn-primary w-100 py-3 fw-bold text-uppercase rounded shadow-sm hover-scale" type="submit">
+                                        Send Message <i class="fa-solid fa-paper-plane ms-2"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <style>
+        /* تحسين شكل حقول الإدخال */
+        .form-floating > .form-control,
+        .form-floating > .form-select {
+            border: 1px solid #e9ecef;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .form-floating > .form-control:focus,
+        .form-floating > .form-select:focus {
+            background-color: #fff;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.1);
+        }
+
+        /* تحسين شكل الزر */
+        .hover-scale {
+            transition: transform 0.2s;
+        }
+        .hover-scale:hover {
+            transform: translateY(-2px);
+            background-color: #0062cc;
+        }
+    </style>
+    <footer class="bg-dark text-white pt-5 pb-3 position-relative" style="background-color: #0b1c2e !important;">
+        
+        <div style="position: absolute; top: 0; left: 0; width: 100%; height: 5px; background: linear-gradient(90deg, var(--accent-blue), var(--primary-navy));"></div>
+
+        <div class="container pt-4">
+            <div class="row g-4">
+                
+                <div class="col-lg-4 col-md-6">
+                    <a href="#" class="d-block mb-4">
+                        <img src="loy-logo.jpg" alt="Loy Tech" style="height: 50px; filter: brightness(0) invert(1);">
+                    </a>
+                    <p class="text-secondary mb-4" style="line-height: 1.8; font-size: 0.9rem;">
+                        Loy Tech Engineering Services is a leading provider of Infrastructure, Civil, Mechanical, and Telecommunication solutions in South Sudan. We build the future with precision and expertise.
+                    </p>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="social-btn"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="social-btn"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#" class="social-btn"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#" class="social-btn"><i class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-md-6">
+                    <h5 class="text-white fw-bold mb-4">Quick Links</h5>
+                    <ul class="list-unstyled footer-links">
+                        <li><a href="#home"><i class="fa-solid fa-angle-right me-2"></i>Home</a></li>
+                        <li><a href="#about"><i class="fa-solid fa-angle-right me-2"></i>About Us</a></li>
+                        <li><a href="#projects"><i class="fa-solid fa-angle-right me-2"></i>Projects</a></li>
+                        <li><a href="#contact"><i class="fa-solid fa-angle-right me-2"></i>Contact</a></li>
+                        <li><a href="#"><i class="fa-solid fa-angle-right me-2"></i>Get Quote</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="text-white fw-bold mb-4">Our Services</h5>
+                    <ul class="list-unstyled footer-links">
+                        <li><a href="telecom.html"><i class="fa-solid fa-angle-right me-2"></i>Telecommunication</a></li>
+                        <li><a href="civil.html"><i class="fa-solid fa-angle-right me-2"></i>Civil Engineering</a></li>
+                        <li><a href="mechanical.html"><i class="fa-solid fa-angle-right me-2"></i>Power & Mechanical</a></li>
+                        <li><a href="logistics.html"><i class="fa-solid fa-angle-right me-2"></i>Logistics & Supply</a></li>
+                        <li><a href="#"><i class="fa-solid fa-angle-right me-2"></i>Consultancy</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="text-white fw-bold mb-4">Contact Info</h5>
+                    <ul class="list-unstyled text-secondary footer-contact">
+                        <li class="mb-3 d-flex">
+                            <i class="fa-solid fa-location-dot mt-1 me-3 text-primary"></i>
+                            <span>City Mall 3rd Floor, Office 321<br>Juba, South Sudan</span>
+                        </li>
+                        <li class="mb-3 d-flex">
+                            <i class="fa-solid fa-phone mt-1 me-3 text-primary"></i>
+                            <span>+211 912 233 349<br>+211 924 292 900</span>
+                        </li>
+                        <li class="mb-3 d-flex">
+                            <i class="fa-solid fa-envelope mt-1 me-3 text-primary"></i>
+                            <span>info@loytechss.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <hr class="border-secondary mt-5 opacity-25">
+
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="mb-0 text-secondary small">&copy; 2026 <strong>Loy Tech Engineering Services</strong>. All Rights Reserved.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <p class="mb-0 text-secondary small">
+                        Designed for Engineering Excellence
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <button onclick="scrollToTop()" id="scrollTopBtn" title="Go to top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <style>
+        /* تنسيق روابط الفوتر */
+        .footer-links li { margin-bottom: 10px; }
+        .footer-links a {
+            color: #adb5bd;
+            text-decoration: none;
+            transition: 0.3s;
+            display: inline-block;
+        }
+        .footer-links a:hover {
+            color: var(--accent-blue);
+            transform: translateX(5px); /* حركة خفيفة لليمين */
+        }
+
+        /* أزرار السوشيال */
+        .social-btn {
+            width: 40px; height: 40px;
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        .social-btn:hover { background: var(--accent-blue); color: #fff; transform: translateY(-3px); }
+
+        /* زر الصعود للأعلى */
+        #scrollTopBtn {
+            display: none; /* مخفي افتراضياً */
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 99;
+            border: none;
+            outline: none;
+            background-color: var(--accent-blue);
+            color: white;
+            cursor: pointer;
+            width: 50px; height: 50px;
+            border-radius: 50%;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            transition: 0.3s;
+        }
+        #scrollTopBtn:hover { background-color: var(--primary-navy); transform: scale(1.1); }
+    </style>
+
+    <script>
+        // إظهار الزر عند النزول 200px
+        window.onscroll = function() {scrollFunction()};
+
+        function scrollFunction() {
+            var mybutton = document.getElementById("scrollTopBtn");
+            if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
+                mybutton.style.display = "block";
+            } else {
+                mybutton.style.display = "none";
+            }
+        }
+
+        // عند الضغط، اصعد للأعلى بنعومة
+        function scrollToTop() {
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+    </script>

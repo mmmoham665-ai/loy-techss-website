@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects Gallery | Loy Tech</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-navy: #0e2a47;
+            --accent-blue: #007bff;
+            --text-dark: #333333;
+        }
+
+        body { font-family: 'Open Sans', sans-serif; background-color: #fff; color: var(--text-dark); }
+        h1, h2, h3, h4, .navbar-brand, .btn { font-family: 'Poppins', sans-serif; }
+
+        /* Navbar */
+        .navbar { background-color: #fff; box-shadow: 0 2px 15px rgba(0,0,0,0.05); padding: 15px 0; }
+        .nav-link { color: var(--primary-navy) !important; font-weight: 500; margin: 0 15px; transition: 0.3s; }
+        .nav-link:hover, .nav-link.active { color: var(--accent-blue) !important; }
+        .btn-quote { background-color: var(--primary-navy); color: #fff; padding: 10px 25px; border-radius: 4px; font-weight: 600; text-decoration: none; }
+        .btn-quote:hover { background-color: var(--accent-blue); color: #fff; }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(rgba(14, 42, 71, 0.9), rgba(14, 42, 71, 0.8)), url('https://images.unsplash.com/photo-1509391366360-2e959784a276?q=80&w=2072&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        /* Project Cards Styling */
+        .project-card {
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #fff;
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover {
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            transform: translateY(-5px);
+        }
+
+        .card-img-wrapper {
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .project-card:hover .card-img-wrapper img {
+            transform: scale(1.1); /* تكبير الصورة عند الهوفر */
+        }
+
+        .tech-badge {
+            background-color: rgba(0, 123, 255, 0.1);
+            color: var(--accent-blue);
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="loy-logo.jpg" alt="Loy Tech Logo" style="max-height: 50px;">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#services">Services</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="projects.html">Projects</a></li> </ul>
+                <a href="index.html#contact" class="btn-quote d-none d-lg-block">Get a Quote</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <div class="container">
+            <h1 class="display-4 fw-bold mb-3">Projects Gallery</h1>
+            <p class="lead text-light opacity-75 mx-auto" style="max-width: 700px;">
+                Explore our professional solar and battery installations featuring GREENPOLE technology and advanced power management systems.
+            </p>
+        </div>
+    </section>
+
+    <section class="py-5 bg-light">
+        <div class="container py-4">
+            <div class="row g-4">
+           
+                <div class="col-md-6 col-lg-4">
+                    <div class="project-card h-100">
+                        <div class="card-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?q=80&w=600&auto=format&fit=crop" alt="Temperature Control">
+                        </div>
+                        <div class="p-4">
+                            <h5 class="fw-bold text-dark mb-2">Temperature Control System</h5>
+                            <p class="text-secondary small mb-3">Digital temperature monitoring and control for optimal battery performance.</p>
+                            <div class="tech-badge">
+                                <i class="fa-solid fa-temperature-high me-2"></i> Real-time Monitoring
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="project-card h-100">
+                        <div class="card-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?q=80&w=600&auto=format&fit=crop" alt="Electrical Panel">
+                        </div>
+                        <div class="p-4">
+                            <h5 class="fw-bold text-dark mb-2">Main Electrical Panel</h5>
+                            <p class="text-secondary small mb-3">Professional electrical distribution panel with safety switches and monitoring.</p>
+                            <div class="tech-badge">
+                                <i class="fa-solid fa-shield-halved me-2"></i> Industrial Grade
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="project-card h-100">
+                        <div class="card-img-wrapper">
+                            <img src="https://plus.unsplash.com/premium_photo-1682145326615-58581e289456?q=80&w=600&auto=format&fit=crop" alt="BMS System">
+                        </div>
+                        <div class="p-4">
+                            <h5 class="fw-bold text-dark mb-2">Battery Management System</h5>
+                            <p class="text-secondary small mb-3">Advanced BMS for optimal battery performance and longevity.</p>
+                            <div class="tech-badge">
+                                <i class="fa-solid fa-microchip me-2"></i> GREENPOLE LFELI 48200T
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="project-card h-100">
+                        <div class="card-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?q=80&w=600&auto=format&fit=crop" alt="Solar Array">
+                        </div>
+                        <div class="p-4">
+                            <h5 class="fw-bold text-dark mb-2">Solar Panel Array</h5>
+                            <p class="text-secondary small mb-3">High-efficiency solar panel installation with optimal positioning.</p>
+                            <div class="tech-badge">
+                                <i class="fa-solid fa-solar-panel me-2"></i> Max Energy Capture
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="project-card h-100">
+                        <div class="card-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1616423646603-45579972304d?q=80&w=600&auto=format&fit=crop" alt="DC A/C">
+                        </div>
+                        <div class="p-4">
+                            <h5 class="fw-bold text-dark mb-2">DC Air Conditioning Unit</h5>
+                            <p class="text-secondary small mb-3">Energy-efficient DC air conditioner powered directly by solar.</p>
+                            <div class="tech-badge">
+                                <i class="fa-solid fa-fan me-2"></i> 500W Cooling Capacity
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="project-card h-100">
+                        <div class="card-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1548345680-f5475ea5df84?q=80&w=600&auto=format&fit=crop" alt="GPS Unit">
+                        </div>
+                        <div class="p-4">
+                            <h5 class="fw-bold text-dark mb-2">Battery Unit with GPS</h5>
+                            <p class="text-secondary small mb-3">Professional LiFePO4 battery installation with GPS coordinates verification.</p>
+                            <div class="tech-badge">
+                                <i class="fa-solid fa-location-crosshairs me-2"></i> Location Tracking
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="project-card h-100">
+                        <div class="card-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1555664424-778a1e5e1b48?q=80&w=600&auto=format&fit=crop" alt="Control System">
+                        </div>
+                        <div class="p-4">
+                            <h5 class="fw-bold text-dark mb-2">Control & Distribution</h5>
+                            <p class="text-secondary small mb-3">Centralized control system for power distribution and monitoring.</p>
+                            <div class="tech-badge">
+                                <i class="fa-solid fa-network-wired me-2"></i> Multi-zone Control
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                 <div class="col-md-6 col-lg-4">
+                    <div class="project-card h-100">
+                        <div class="card-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1513828583688-c29a7f99ad13?q=80&w=600&auto=format&fit=crop" alt="System Integration">
+                        </div>
+                        <div class="p-4">
+                            <h5 class="fw-bold text-dark mb-2">Complete System Integration</h5>
+                            <p class="text-secondary small mb-3">Fully integrated solar power system with professional cable management.</p>
+                            <div class="tech-badge">
+                                <i class="fa-solid fa-check-double me-2"></i> Comprehensive Monitoring
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-dark text-white py-4 text-center">
+        <div class="container">
+            <p class="mb-0 small opacity-75">&copy; 2026 Loy Tech Engineering Services. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

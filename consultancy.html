@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consultancy Services | Loy Tech</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-navy: #0e2a47;
+            --accent-blue: #007bff;
+            --bg-light: #f8f9fa;
+            --text-dark: #333333;
+        }
+
+        body { font-family: 'Open Sans', sans-serif; color: var(--text-dark); background-color: #fff; }
+        h1, h2, h3, h4, .navbar-brand, .btn { font-family: 'Poppins', sans-serif; }
+
+        /* Navbar */
+        .navbar { background-color: #fff; box-shadow: 0 2px 15px rgba(0,0,0,0.05); padding: 15px 0; }
+        .nav-link { color: var(--primary-navy) !important; font-weight: 500; margin: 0 15px; }
+        .nav-link:hover { color: var(--accent-blue) !important; }
+        .btn-quote { background-color: var(--primary-navy); color: #fff; padding: 10px 25px; border-radius: 4px; font-weight: 600; text-decoration: none; }
+        .btn-quote:hover { background-color: var(--accent-blue); color: #fff; }
+
+        /* Page Header - خلفية تعبر عن التخطيط والاستشارة */
+        .page-header {
+            background: url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=2070&auto=format&fit=crop') no-repeat center center/cover;
+            height: 350px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .header-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(14, 42, 71, 0.85);
+        }
+
+        .header-content { position: relative; z-index: 2; color: #fff; }
+        .breadcrumb-item a { color: #ccc; text-decoration: none; }
+        .breadcrumb-item.active { color: #fff; font-weight: bold; }
+
+        /* Sidebar & Content */
+        .service-list a { display: block; padding: 15px 20px; background: #fff; border-bottom: 1px solid #eee; color: var(--text-dark); text-decoration: none; font-weight: 600; transition: 0.3s; }
+        .service-list a:hover { background: #f8f9fa; color: var(--accent-blue); padding-left: 25px; }
+        .service-list a.active { background: var(--primary-navy); color: #fff; border-color: var(--primary-navy); }
+
+        .contact-widget { background: var(--primary-navy); color: #fff; padding: 30px; border-radius: 8px; text-align: center; }
+        
+        .check-list li { margin-bottom: 12px; display: flex; align-items: start; }
+        .check-list i { color: var(--accent-blue); margin-top: 5px; margin-right: 15px; }
+
+        .service-image {
+            height: 400px;
+            width: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="loy-logo.jpg" alt="Loy Tech Logo" style="max-height: 50px;">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="index.html#services">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#projects">Projects</a></li>
+                </ul>
+                <a href="index.html#contact" class="btn-quote d-none d-lg-block">Get a Quote</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <div class="header-overlay"></div>
+        <div class="container header-content">
+            <h1 class="display-4 fw-bold text-uppercase">Consultancy Services</h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb justify-content-center mt-3">
+                    <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                    <li class="breadcrumb-item"><a href="index.html#services">Services</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Consultancy</li>
+                </ol>
+            </nav>
+        </div>
+    </section>
+
+    <section class="py-5">
+        <div class="container py-4">
+            <div class="row g-5">
+                
+                <div class="col-lg-4">
+                    <div class="bg-light p-4 rounded mb-5 border">
+                        <h4 class="fw-bold mb-4 ps-2 border-start border-4 border-primary">All Services</h4>
+                        <div class="service-list rounded overflow-hidden border">
+                            <a href="telecom.html">Telecommunication Work</a>
+                            <a href="mechanical.html">Power & Mechanical</a>
+                            <a href="civil.html">Civil Engineering</a>
+                            <a href="logistics.html">Logistics & Warehouse</a>
+                            <a href="consultancy.html" class="active">Consultancy Services</a> <a href="#">Waste Management</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-widget">
+                        <i class="fa-solid fa-briefcase fa-3x mb-3"></i>
+                        <h4 class="fw-bold">Expert Advice?</h4>
+                        <p class="opacity-75 mb-4">We offer feasible and realistic consultations for your next big project.</p>
+                        <h3 class="fw-bold mb-0">+211 912 233 349</h3>
+                    </div>
+                </div>
+
+                <div class="col-lg-8">
+                    <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?q=80&w=2074&auto=format&fit=crop" alt="Engineering Consultancy" class="service-image shadow-sm">
+
+                    <h2 class="fw-bold mb-4" style="color: var(--primary-navy);">Strategic Engineering Consultancy</h2>
+                    
+                    <p class="text-secondary lead mb-4">
+                        Loy Tech Engineering Services draws from its collective knowledge and expertise to avail feasible and realistic consultations. We provide expert advisory services that help clients navigate complex engineering challenges.
+                    </p>
+
+                    <p class="text-secondary mb-5">
+                        Our consultancy covers a wide spectrum of disciplines, ensuring that your projects are planned, designed, and executed with the highest level of professionalism and technical accuracy. Whether for private business or government agencies, we deliver value-driven insights.
+                    </p>
+
+                    <div class="row mb-5">
+                        <div class="col-md-6">
+                            <h4 class="fw-bold mb-3 text-dark">Areas of Expertise</h4>
+                            <ul class="list-unstyled check-list text-secondary">
+                                <li><i class="fa-solid fa-tower-broadcast"></i> Telecom Infrastructure Planning.</li>
+                                <li><i class="fa-solid fa-bolt"></i> Power & Electrical Systems.</li>
+                                <li><i class="fa-solid fa-fan"></i> A/C & Mechanical Solutions.</li>
+                                <li><i class="fa-solid fa-city"></i> Civil & Architectural Works.</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h4 class="fw-bold mb-3 text-dark">Advisory Services</h4>
+                            <ul class="list-unstyled check-list text-secondary">
+                                <li><i class="fa-solid fa-magnifying-glass-chart"></i> Feasibility Studies.</li>
+                                <li><i class="fa-solid fa-file-contract"></i> Project Management & Planning.</li>
+                                <li><i class="fa-solid fa-triangle-exclamation"></i> Risk Assessment.</li>
+                                <li><i class="fa-solid fa-check-double"></i> Technical Quality Control.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 pt-4 border-top">
+                        <h4 class="fw-bold mb-4" style="color: var(--primary-navy);">
+                            <i class="fa-solid fa-circle-play me-2 text-danger"></i> Planning & Strategy Gallery
+                        </h4>
+
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <div class="video-card bg-white p-2 rounded border shadow-sm h-100">
+                                    <div class="ratio ratio-16x9 rounded overflow-hidden mb-3">
+                                        <iframe src="https://www.youtube.com/embed/f4s_2q1hK4Y?si=example" title="Project Planning" allowfullscreen></iframe>
+                                    </div>
+                                    <h6 class="fw-bold text-dark px-2">Strategic Planning</h6>
+                                    <small class="text-secondary px-2 d-block">Developing comprehensive engineering roadmaps.</small>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="video-card bg-white p-2 rounded border shadow-sm h-100">
+                                    <div class="ratio ratio-16x9 rounded overflow-hidden mb-3">
+                                        <iframe src="https://www.youtube.com/embed/HuT5-f76k5E?si=example" title="Architectural Design" allowfullscreen></iframe>
+                                    </div>
+                                    <h6 class="fw-bold text-dark px-2">Design & Review</h6>
+                                    <small class="text-secondary px-2 d-block">Technical review of architectural blueprints.</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-dark text-white py-4 text-center">
+        <div class="container">
+            <p class="mb-0 small opacity-75">&copy; 2026 Loy Tech Engineering Services. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

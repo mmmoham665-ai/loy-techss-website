@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Report: LiFePO4 System | Loy Tech</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-navy: #0e2a47;
+            --accent-blue: #007bff;
+            --text-dark: #333333;
+            --bg-report: #f4f6f9;
+        }
+
+        body { font-family: 'Open Sans', sans-serif; background-color: var(--bg-report); color: var(--text-dark); }
+        h1, h2, h3, h4, .report-font { font-family: 'Poppins', sans-serif; }
+
+        /* Navbar (نفس الستايل) */
+        .navbar { background-color: #fff; box-shadow: 0 2px 15px rgba(0,0,0,0.05); }
+        .nav-link { color: var(--primary-navy) !important; font-weight: 500; }
+        .btn-quote { background-color: var(--primary-navy); color: #fff; padding: 10px 25px; border-radius: 4px; text-decoration: none; }
+
+        /* Header (عنوان التقرير) */
+        .report-header {
+            background: #fff;
+            padding: 40px 0;
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 40px;
+        }
+
+        /* بطاقة معلومات المشروع (Sidebar) */
+        .project-info-card {
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--accent-blue);
+        }
+
+        .info-item {
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+        .info-label { font-size: 0.85rem; color: #666; text-transform: uppercase; letter-spacing: 1px; }
+        .info-value { font-size: 1.1rem; font-weight: 600; color: var(--primary-navy); }
+
+        /* محتوى التقرير */
+        .report-content {
+            background: #fff;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .section-title {
+            color: var(--primary-navy);
+            font-weight: 700;
+            border-left: 5px solid var(--accent-blue);
+            padding-left: 15px;
+            margin-bottom: 20px;
+            margin-top: 30px;
+        }
+
+        .tech-spec-table th { background-color: #f8f9fa; color: var(--primary-navy); }
+        
+        /* الصور داخل التقرير */
+        .report-img {
+            width: 100%;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            border: 1px solid #eee;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="loy-logo.jpg" alt="Loy Tech" style="height: 45px;">
+            </a>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="projects.html">Projects Gallery</a></li>
+                </ul>
+                <a href="index.html#contact" class="btn-quote">Get Quote</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="report-header">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <span class="badge bg-primary bg-opacity-10 text-primary mb-2 px-3 py-2 rounded-pill">Power Solutions</span>
+                    <h1 class="fw-bold text-dark display-5">LiFePO4 Battery System Installation</h1>
+                    <p class="text-secondary lead mb-0">Project Reference: LT-2025-BP01</p>
+                </div>
+                <div class="col-lg-4 text-lg-end">
+                    <a href="projects.html" class="btn btn-outline-secondary">
+                        <i class="fa-solid fa-arrow-left me-2"></i> Back to Projects
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="pb-5">
+        <div class="container">
+            <div class="row">
+                
+                <div class="col-lg-4 mb-4">
+                    <div class="project-info-card sticky-top" style="top: 100px;">
+                        <h4 class="mb-4 fw-bold">Project Data</h4>
+                        
+                        <div class="info-item">
+                            <div class="info-label">Client</div>
+                            <div class="info-value">Telecom Operator (Zain/MTN)</div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="info-label">Location</div>
+                            <div class="info-value">Juba, South Sudan</div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="info-label">Completion Date</div>
+                            <div class="info-value">October 15, 2025</div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="info-label">System Capacity</div>
+                            <div class="info-value">9,600 Wh (48V 200Ah)</div>
+                        </div>
+
+                        <div class="info-item border-0">
+                            <div class="info-label">Technology Used</div>
+                            <div class="info-value text-primary">GREENPOLE LiFePO4</div>
+                        </div>
+
+                        <a href="index.html#contact" class="btn btn-primary w-100 mt-3 fw-bold">Request Similar Project</a>
+                    </div>
+                </div>
+
+                <div class="col-lg-8">
+                    <div class="report-content">
+                        <img src="https://images.unsplash.com/photo-1611080625695-88d40a5a3a4c?q=80&w=1000&auto=format&fit=crop" alt="Project Main View" class="report-img mb-4">
+
+                        <h3 class="section-title">1. Executive Summary</h3>
+                        <p class="text-secondary" style="line-height: 1.8;">
+                            Loy Tech Engineering Services was commissioned to upgrade the power backup infrastructure for a critical telecommunication site in Juba. The project involved the replacement of aging lead-acid batteries with high-efficiency <strong>GREENPOLE LiFePO4 (Lithium Iron Phosphate)</strong> battery modules to ensure 99.9% uptime for the network.
+                        </p>
+
+                        <h3 class="section-title">2. Scope of Work</h3>
+                        <ul class="list-group list-group-flush mb-4">
+                            <li class="list-group-item"><i class="fa-solid fa-check text-success me-2"></i> Site Survey and Load Analysis.</li>
+                            <li class="list-group-item"><i class="fa-solid fa-check text-success me-2"></i> Removal and eco-friendly disposal of old battery bank.</li>
+                            <li class="list-group-item"><i class="fa-solid fa-check text-success me-2"></i> Installation of 48V 200Ah GREENPOLE Battery Rack.</li>
+                            <li class="list-group-item"><i class="fa-solid fa-check text-success me-2"></i> Configuration of BMS (Battery Management System).</li>
+                            <li class="list-group-item"><i class="fa-solid fa-check text-success me-2"></i> Integration with existing Solar Hybrid System.</li>
+                        </ul>
+
+                        <h3 class="section-title">3. Technical Specifications</h3>
+                        <table class="table tech-spec-table table-bordered mb-4">
+                            <tbody>
+                                <tr>
+                                    <th width="40%">Battery Model</th>
+                                    <td>GREENPOLE LFELI-48200T</td>
+                                </tr>
+                                <tr>
+                                    <th>Nominal Voltage</th>
+                                    <td>48V DC</td>
+                                </tr>
+                                <tr>
+                                    <th>Capacity</th>
+                                    <td>200Ah (9.6 kWh)</td>
+                                </tr>
+                                <tr>
+                                    <th>Cycle Life</th>
+                                    <td>> 4000 Cycles @ 80% DOD</td>
+                                </tr>
+                                <tr>
+                                    <th>Communication</th>
+                                    <td>RS485 / RS232 / CAN</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <h3 class="section-title">4. Implementation Gallery</h3>
+                        <p class="text-secondary mb-3">Detailed images from the installation process showing cabling management and final commissioning.</p>
+                        
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?q=80&w=600&auto=format&fit=crop" class="report-img" alt="Cabling Work">
+                                <small class="text-muted d-block text-center">Figure 1: Cable Management</small>
+                            </div>
+                            <div class="col-md-6">
+                                <img src="https://images.unsplash.com/photo-1555664424-778a1e5e1b48?q=80&w=600&auto=format&fit=crop" class="report-img" alt="System Control">
+                                <small class="text-muted d-block text-center">Figure 2: Control Panel Setup</small>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-success mt-4 d-flex align-items-center">
+                            <i class="fa-solid fa-circle-check fa-2x me-3"></i>
+                            <div>
+                                <strong>Project Outcome:</strong> The system was successfully commissioned and handed over. Initial tests show a 40% increase in backup duration compared to the previous system.
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-dark text-white py-4 text-center">
+        <div class="container">
+            <p class="mb-0 small opacity-75">&copy; 2026 Loy Tech Engineering Services.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
